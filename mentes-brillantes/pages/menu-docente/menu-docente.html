@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú Docente - Mentes Brillantes</title>
+    
+    <!-- Font Awesome - Librería de Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Personalizado -->
+    <link rel="stylesheet" href="menu-docente.css">
+</head>
+<body>
+    <!-- Decoraciones del fondo -->
+    <div class="sol"></div>
+    <div class="nube nube1"></div>
+    <div class="nube nube2"></div>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="header-left">
+            <h1>
+                <i class="fas fa-chalkboard-teacher"></i>
+                Panel Docente - Mentes Brillantes
+            </h1>
+            <p class="fecha-actual" id="fechaActual">
+                <i class="far fa-calendar-alt"></i>
+                Cargando...
+            </p>
+        </div>
+        <div class="header-right">
+            <i class="fas fa-user-circle"></i>
+            <span id="nombreUsuario">Cargando...</span>
+            <span id="rolUsuario" class="badge-rol">
+                <i class="fas fa-id-badge"></i>
+                Docente
+            </span>
+            <button class="btn-logout" id="btnLogout">
+                <i class="fas fa-sign-out-alt"></i>
+                Cerrar Sesión
+            </button>
+        </div>
+    </div>
+
+    <!-- Contenedor Principal -->
+    <div class="container">
+        <!-- Columna Izquierda: Grados Asignados -->
+        <aside class="sidebar-grados">
+            <h2 class="titulo-seccion">
+                <i class="fas fa-book-open"></i>
+                Mis Grados
+            </h2>
+            <div class="grados-list" id="gradosAsignados">
+                <!-- Los grados se cargarán dinámicamente -->
+            </div>
+
+            <!-- Información del Grado Seleccionado -->
+            <div class="info-grado-seleccionado" id="infoGradoSeleccionado" style="display: none;">
+                <h3 id="nombreGradoSeleccionado">Grado</h3>
+                <div class="stats-grado">
+                    <div class="stat-item">
+                        <span class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </span>
+                        <div class="stat-data">
+                            <span class="stat-numero" id="totalEstudiantesGrado">0</span>
+                            <span class="stat-label">Estudiantes</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </span>
+                        <div class="stat-data">
+                            <span class="stat-numero" id="presentesHoy">0</span>
+                            <span class="stat-label">Presentes</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Columna Central: Acciones Principales -->
+        <main class="contenido-principal">
+            <!-- Ilustración de Bienvenida -->
+            <div class="banner-bienvenida">
+                <div class="nube-grande"></div>
+                <div class="ilustracion-docente">
+                    <p class="emoji-docente">
+                        <i class="fas fa-user-graduate"></i>
+                    </p>
+                    <p class="emoji-estudiantes">
+                        <i class="fas fa-child"></i>
+                        <i class="fas fa-child"></i>
+                        <i class="fas fa-child"></i>
+                    </p>
+                </div>
+                <div class="flores-decorativas">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-book"></i>
+                    <i class="fas fa-pencil-alt"></i>
+                    <i class="fas fa-heart"></i>
+                </div>
+            </div>
+
+            <!-- Acciones Rápidas -->
+            <section class="seccion-acciones">
+                <h2>
+                    <i class="fas fa-bolt"></i>
+                    Acciones Rápidas
+                </h2>
+                <div class="acciones-grid">
+                    <!-- Tomar Asistencia -->
+                    <div class="accion-card asistencia-card">
+                        <div class="accion-icon">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <h3>Tomar Asistencia</h3>
+                        <p>Registrar asistencia del día</p>
+                        <button class="btn-accion btn-asistencia" id="btnAsistencia">
+                            <i class="fas fa-play-circle"></i>
+                            Iniciar
+                        </button>
+                    </div>
+
+                    <!-- Ver Estudiantes -->
+                    <div class="accion-card estudiantes-card">
+                        <div class="accion-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Mis Estudiantes</h3>
+                        <p>Lista completa de estudiantes</p>
+                        <button class="btn-accion btn-estudiantes" id="btnEstudiantes">
+                            <i class="fas fa-list"></i>
+                            Ver Lista
+                        </button>
+                    </div>
+
+                    <!-- Registrar Observación -->
+                    <div class="accion-card observacion-card">
+                        <div class="accion-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <h3>Observaciones</h3>
+                        <p>Registrar notas y comentarios</p>
+                        <button class="btn-accion btn-observacion" id="btnObservacion">
+                            <i class="fas fa-plus-circle"></i>
+                            Agregar
+                        </button>
+                    </div>
+
+                    <!-- Ver Reportes -->
+                    <div class="accion-card reportes-card">
+                        <div class="accion-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h3>Reportes</h3>
+                        <p>Estadísticas de asistencia</p>
+                        <button class="btn-accion btn-reportes" id="btnReportes">
+                            <i class="fas fa-file-chart-line"></i>
+                            Ver Reportes
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Resumen de Asistencia del Día -->
+            <section class="seccion-resumen">
+                <h2>
+                    <i class="fas fa-chart-line"></i>
+                    Resumen de Hoy
+                </h2>
+                <div class="resumen-grid">
+                    <div class="resumen-card presentes-card">
+                        <div class="resumen-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="resumen-info">
+                            <span class="resumen-numero" id="totalPresentes">0</span>
+                            <span class="resumen-label">Presentes</span>
+                        </div>
+                    </div>
+
+                    <div class="resumen-card ausentes-card">
+                        <div class="resumen-icon">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="resumen-info">
+                            <span class="resumen-numero" id="totalAusentes">0</span>
+                            <span class="resumen-label">Ausentes</span>
+                        </div>
+                    </div>
+
+                    <div class="resumen-card tardanzas-card">
+                        <div class="resumen-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="resumen-info">
+                            <span class="resumen-numero" id="totalTardanzas">0</span>
+                            <span class="resumen-label">Tardanzas</span>
+                        </div>
+                    </div>
+
+                    <div class="resumen-card porcentaje-card">
+                        <div class="resumen-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="resumen-info">
+                            <span class="resumen-numero" id="porcentajeAsistencia">0%</span>
+                            <span class="resumen-label">Asistencia</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Últimas Observaciones -->
+            <section class="seccion-observaciones">
+                <h2>
+                    <i class="fas fa-comment-dots"></i>
+                    Últimas Observaciones
+                </h2>
+                <div class="observaciones-lista" id="observacionesLista">
+                    <div class="observacion-vacia">
+                        <i class="fas fa-inbox"></i>
+                        <p>No hay observaciones registradas aún</p>
+                    </div>
+                </div>
+                <button class="btn-ver-todas" id="btnVerTodasObservaciones">
+                    <i class="fas fa-list-ul"></i>
+                    Ver todas las observaciones
+                </button>
+            </section>
+        </main>
+    </div>
+
+    <!-- Botón Flotante de Ayuda -->
+    <button class="btn-ayuda" id="btnAyuda" title="Ayuda">
+        <i class="fas fa-question-circle"></i>
+    </button>
+
+    <!-- Botón Regresar -->
+    <button class="btn-regresar" id="btnRegresar" title="Regresar al menú principal">
+        <i class="fas fa-home"></i>
+    </button>
+
+    <footer class="footer">
+        <p>
+            <i class="far fa-copyright"></i>
+            2024 Mentes Brillantes - Sistema de Control de Asistencia
+        </p>
+    </footer>
+
+    <script src="menu-docente.js"></script>
+</body>
+</html>

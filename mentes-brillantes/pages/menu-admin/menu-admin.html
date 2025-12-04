@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Mentes Brillantes</title>
+    
+    <!-- Font Awesome - Librería de Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Personalizado -->
+    <link rel="stylesheet" href="menu-admin.css">
+</head>
+<body>
+    <!-- Decoraciones del fondo -->
+    <div class="sol"></div>
+    <div class="nube nube1"></div>
+    <div class="nube nube2"></div>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>
+            <i class="fas fa-star"></i>
+            Mentes Brillantes
+        </h1>
+        <div class="user-info">
+            <i class="fas fa-user-circle"></i>
+            <span id="nombreUsuario">Cargando...</span>
+            <span id="rolUsuario" class="badge-rol">
+                <i class="fas fa-shield-alt"></i>
+            </span>
+            <button class="btn-logout" id="btnLogout">
+                <i class="fas fa-sign-out-alt"></i>
+                Cerrar Sesión
+            </button>
+        </div>
+    </div>
+
+    <!-- Contenedor principal -->
+    <div class="container">
+        <!-- SECCIÓN IZQUIERDA: Lista de Grados -->
+        <div class="seccion-grados">
+            <h2 class="titulo-seccion">
+                <i class="fas fa-graduation-cap"></i>
+                Grados
+            </h2>
+            <div class="grados-grid" id="gradosGrid">
+                <!-- Los cards de grados se generarán dinámicamente con JavaScript -->
+            </div>
+        </div>
+
+        <!-- SECCIÓN CENTRAL: Ilustración y Acciones -->
+        <div class="seccion-central">
+            <!-- Ilustración de niños -->
+            <div class="ilustracion-ninos">
+                <div class="nube-grande"></div>
+                <div class="ninos-grupo">
+                    <p><i class="fas fa-child"></i></p>
+                    <p><i class="fas fa-child"></i></p>
+                    <p><i class="fas fa-child"></i></p>
+                    <p><i class="fas fa-child"></i></p>
+                    <p><i class="fas fa-child"></i></p>
+                    <p><i class="fas fa-child"></i></p>
+                </div>
+                <div class="flores-decorativas">
+                    <i class="fas fa-flower"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-heart"></i>
+                    <i class="fas fa-sun"></i>
+                    <i class="fas fa-seedling"></i>
+                </div>
+            </div>
+
+            <!-- Acciones Rápidas -->
+            <div class="acciones-rapidas">
+                <h2>
+                    <i class="fas fa-bolt"></i>
+                    Acciones Rápidas
+                </h2>
+                <div class="botones-accion">
+                    <button class="btn-accion btn-entrada" id="btnEntrada">
+                        <i class="fas fa-arrow-right" style="font-size: 32px;"></i>
+                        <span>Registrar Entrada</span>
+                    </button>
+                    <button class="btn-accion btn-salida" id="btnSalida">
+                        <i class="fas fa-arrow-left" style="font-size: 32px;"></i>
+                        <span>Registrar Salida</span>
+                    </button>
+                    <button class="btn-accion btn-reportes" id="btnReportes">
+                        <i class="fas fa-chart-bar" style="font-size: 32px;"></i>
+                        <span>Ver Reportes</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Resumen del día (opcional) -->
+            <div class="resumen-dia" id="resumenDia" style="display: none;">
+                <h3>
+                    <i class="fas fa-chart-line"></i>
+                    Resumen del Día
+                </h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-arrow-right stat-icon"></i>
+                        <span class="stat-numero" id="totalEntradas">0</span>
+                        <span class="stat-label">Entradas</span>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-arrow-left stat-icon"></i>
+                        <span class="stat-numero" id="totalSalidas">0</span>
+                        <span class="stat-label">Salidas</span>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-users stat-icon"></i>
+                        <span class="stat-numero" id="estudiantesPresentes">0</span>
+                        <span class="stat-label">En institución</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botón regresar al menú -->
+    <button class="btn-regresar" id="btnRegresar" title="Regresar a opciones de menú">
+        <i class="fas fa-home"></i>
+    </button>
+
+    <div class="footer">
+        <p>
+            <i class="far fa-copyright"></i>
+            2024 Mentes Brillantes - Sistema de Control de Asistencia
+        </p>
+    </div>
+
+    <script src="menu-admin.js"></script>
+</body>
+</html>

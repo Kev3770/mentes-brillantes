@@ -1,0 +1,409 @@
+/* ============================================
+   RESET BÁSICO
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    position: relative;
+}
+
+/* ============================================
+   BOTÓN VOLVER AL INICIO
+   ============================================ */
+.btn-volver {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    color: #667eea;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    border: 2px solid transparent;
+}
+
+.btn-volver:hover {
+    background: white;
+    transform: translateX(-5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    border-color: #667eea;
+}
+
+.btn-volver i {
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+}
+
+.btn-volver:hover i {
+    transform: translateX(-3px);
+}
+
+.btn-volver .flecha {
+    font-size: 1.3rem;
+    transition: transform 0.3s ease;
+}
+
+.btn-volver:hover .flecha {
+    transform: translateX(-3px);
+}
+
+.btn-volver .texto {
+    display: inline;
+}
+
+/* Versión móvil del botón */
+@media (max-width: 640px) {
+    .btn-volver {
+        top: 15px;
+        left: 15px;
+        padding: 10px 15px;
+        font-size: 0.85rem;
+    }
+    
+    .btn-volver .texto {
+        display: none;
+    }
+    
+    .btn-volver .flecha {
+        font-size: 1.5rem;
+    }
+    
+    .btn-volver:hover .flecha {
+        transform: translateX(-5px);
+    }
+}
+
+/* ============================================
+   CONTENEDOR PRINCIPAL
+   ============================================ */
+.login-container {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 420px;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+.login-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.login-header h1 {
+    font-size: 2rem;
+    color: #667eea;
+    margin-bottom: 0.5rem;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.login-header h1 i {
+    color: #FF6B9D;
+    animation: brillar 2s ease-in-out infinite;
+}
+
+@keyframes brillar {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.8; }
+}
+
+.login-header p {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+/* ============================================
+   INFO DE CREDENCIALES (TEMPORAL)
+   ============================================ */
+.credenciales-info {
+    background: #f0f4ff;
+    border: 2px solid #667eea;
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.85rem;
+    color: #333;
+}
+
+.credenciales-info strong {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #667eea;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.credenciales-info strong i {
+    font-size: 1rem;
+}
+
+.credenciales-info code {
+    background: white;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    color: #667eea;
+    font-weight: bold;
+}
+
+/* ============================================
+   MENSAJES DE ERROR
+   ============================================ */
+.error-message {
+    background: #ffe5e5;
+    color: #d32f2f;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    border-left: 4px solid #d32f2f;
+    display: none;
+    animation: shake 0.5s;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.error-message i {
+    font-size: 1.2rem;
+}
+
+.error-message.show {
+    display: flex;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+/* ============================================
+   INDICADOR DE CARGA
+   ============================================ */
+.loading {
+    background: #e3f2fd;
+    color: #1976d2;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    text-align: center;
+    display: none;
+    font-weight: 500;
+    animation: pulse 1.5s ease-in-out infinite;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.loading i {
+    font-size: 1.2rem;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.loading.show {
+    display: flex;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+/* ============================================
+   FORMULARIO
+   ============================================ */
+.form-group {
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #333;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-group label i {
+    color: #667eea;
+    font-size: 1rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.875rem;
+    padding-left: 2.75rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.form-group input::placeholder {
+    color: #999;
+}
+
+/* Iconos dentro de los inputs */
+.form-group::before {
+    content: '';
+    position: absolute;
+    left: 0.875rem;
+    bottom: 0.875rem;
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: #999;
+    font-size: 1rem;
+    pointer-events: none;
+}
+
+.form-group.usuario-group::before {
+    content: '\f007'; /* fa-user */
+}
+
+.form-group.password-group::before {
+    content: '\f023'; /* fa-lock */
+}
+
+.form-group input:focus ~ .form-group::before,
+.form-group:focus-within::before {
+    color: #667eea;
+}
+
+/* ============================================
+   BOTÓN DE LOGIN
+   ============================================ */
+.btn-login {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-login i {
+    font-size: 1.1rem;
+}
+
+.btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.btn-login:active {
+    transform: translateY(0);
+}
+
+.btn-login:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* ============================================
+   LINK DE REGISTRO
+   ============================================ */
+.registro-link {
+    text-align: center;
+    margin-top: 1.5rem;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.registro-link a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.registro-link a:hover {
+    color: #764ba2;
+    text-decoration: underline;
+}
+
+.registro-link a i {
+    font-size: 0.85rem;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 480px) {
+    .login-container {
+        padding: 1.5rem;
+    }
+    
+    .login-header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .credenciales-info {
+        font-size: 0.8rem;
+    }
+}

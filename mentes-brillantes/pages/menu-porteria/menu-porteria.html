@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portería - Mentes Brillantes</title>
+    
+    <!-- Font Awesome - Librería de Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Personalizado -->
+    <link rel="stylesheet" href="menu-porteria.css">
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-left">
+            <h1>
+                <i class="fas fa-door-open"></i>
+                Portería - Mentes Brillantes
+            </h1>
+            <p class="fecha-hora">
+                <i class="far fa-calendar-alt"></i>
+                <span id="fechaActual">Cargando...</span> | 
+                <i class="far fa-clock"></i>
+                <span id="horaActual">--:--:--</span>
+            </p>
+        </div>
+        <div class="header-right">
+            <i class="fas fa-user-circle"></i>
+            <span id="nombreUsuario">Cargando...</span>
+            <button class="btn-logout" id="btnLogout">
+                <i class="fas fa-sign-out-alt"></i>
+                Cerrar Sesión
+            </button>
+        </div>
+    </div>
+
+    <!-- Contenedor Principal -->
+    <div class="container">
+        <!-- Panel de Acciones Rápidas -->
+        <div class="panel-acciones">
+            <h2>
+                <i class="fas fa-bolt"></i>
+                Acciones Rápidas
+            </h2>
+            
+            <div class="acciones-grid">
+                <!-- Registrar Entrada -->
+                <div class="accion-card entrada-card">
+                    <div class="accion-icon">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                    <h3>Registrar Entrada</h3>
+                    <p>Estudiante llega a la institución</p>
+                    <button class="btn-accion btn-entrada" id="btnEntrada">
+                        <i class="fas fa-plus-circle"></i>
+                        Iniciar Registro
+                    </button>
+                </div>
+
+                <!-- Registrar Salida -->
+                <div class="accion-card salida-card">
+                    <div class="accion-icon">
+                        <i class="fas fa-arrow-left"></i>
+                    </div>
+                    <h3>Registrar Salida</h3>
+                    <p>Verificar persona autorizada</p>
+                    <button class="btn-accion btn-salida" id="btnSalida">
+                        <i class="fas fa-check-circle"></i>
+                        Iniciar Registro
+                    </button>
+                </div>
+
+                <!-- Buscar Estudiante -->
+                <div class="accion-card buscar-card">
+                    <div class="accion-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Buscar Estudiante</h3>
+                    <p>Ver información y estado</p>
+                    <button class="btn-accion btn-buscar" id="btnBuscar">
+                        <i class="fas fa-search"></i>
+                        Buscar
+                    </button>
+                </div>
+
+                <!-- Ver Lista por Grado -->
+                <div class="accion-card lista-card">
+                    <div class="accion-icon">
+                        <i class="fas fa-list-ul"></i>
+                    </div>
+                    <h3>Lista por Grado</h3>
+                    <p>Ver estudiantes por grupo</p>
+                    <button class="btn-accion btn-lista" id="btnLista">
+                        <i class="fas fa-th-list"></i>
+                        Ver Listas
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel de Resumen del Día -->
+        <div class="panel-resumen">
+            <h2>
+                <i class="fas fa-chart-line"></i>
+                Resumen del Día
+            </h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card stat-entradas">
+                    <div class="stat-icon">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-numero" id="totalEntradas">0</span>
+                        <span class="stat-label">Entradas Hoy</span>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-salidas">
+                    <div class="stat-icon">
+                        <i class="fas fa-arrow-left"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-numero" id="totalSalidas">0</span>
+                        <span class="stat-label">Salidas Hoy</span>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-presentes">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-numero" id="estudiantesPresentes">0</span>
+                        <span class="stat-label">En Institución</span>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-total">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-numero" id="totalEstudiantes">75</span>
+                        <span class="stat-label">Total Estudiantes</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel de Últimos Registros -->
+        <div class="panel-ultimos">
+            <h2>
+                <i class="fas fa-history"></i>
+                Últimos Registros
+            </h2>
+            
+            <div class="tabla-registros">
+                <table id="tablaUltimosRegistros">
+                    <thead>
+                        <tr>
+                            <th><i class="far fa-clock"></i> Hora</th>
+                            <th><i class="fas fa-user"></i> Estudiante</th>
+                            <th><i class="fas fa-graduation-cap"></i> Grado</th>
+                            <th><i class="fas fa-tag"></i> Tipo</th>
+                            <th><i class="fas fa-user-check"></i> Registrado por</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyRegistros">
+                        <tr class="registro-vacio">
+                            <td colspan="5">
+                                <i class="fas fa-inbox"></i>
+                                No hay registros aún hoy
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <button class="btn-ver-mas" id="btnVerMas">
+                <i class="fas fa-list"></i>
+                Ver todos los registros del día
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal de Búsqueda Rápida -->
+    <div class="modal" id="modalBusqueda">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>
+                    <i class="fas fa-search"></i>
+                    Buscar Estudiante
+                </h3>
+                <button class="btn-cerrar" id="btnCerrarModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="search-container">
+                    <input 
+                        type="text" 
+                        id="inputBusqueda" 
+                        placeholder="Buscar por nombre, ID o código..."
+                        class="input-busqueda"
+                    >
+                    <button class="btn-buscar-submit" id="btnBuscarSubmit">
+                        <i class="fas fa-search"></i>
+                        Buscar
+                    </button>
+                </div>
+                <div id="resultadosBusqueda" class="resultados-busqueda">
+                    <!-- Resultados se cargarán aquí -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botón Flotante de Ayuda -->
+    <button class="btn-ayuda" id="btnAyuda" title="Ayuda">
+        <i class="fas fa-question-circle"></i>
+    </button>
+
+    <!-- Botón Volver al Menú -->
+    <a href="../../index.html" class="btn-volver" title="Volver al menú principal">
+        <i class="fas fa-home"></i>
+    </a>
+
+    <script src="menu-porteria.js"></script>
+</body>
+</html>
